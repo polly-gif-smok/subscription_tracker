@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Детали подписки{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header bg-info text-white">
+                <h3 class="mb-0"><i class="fas fa-info-circle"></i> Детали подписки</h3>
+            </div>
+            <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-md-4 fw-bold">Название:</div>
+                    <div class="col-md-8">{{ sub.name }}</div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-4 fw-bold">Стоимость:</div>
+                    <div class="col-md-8">{{ "%.2f"|format(sub.cost) }} {{ sub.currency }}</div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-4 fw-bold">День списания:</div>
+                    <div class="col-md-8">{{ sub.billing_date }}-го числа каждого месяца</div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-4 fw-bold">Периодичность:</div>
+                    <div class="col-md-8">
+                        {% if sub.periodicity == 'monthly' %}
+                            Ежемесячно
+                        {% elif sub.periodicity == 'yearly' %}
+                            Ежегодно
+                        {% else %}
+                            Еженедельно
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-4 fw-bold">Категория:</div>
+                    <div class="col-md-8">
+                        {% if sub.category == 'entertainment' %}
+                            🎬 Развлечения
+                        {% elif sub.category == 'work' %}
+                            💼 Работа
+                        {% elif sub.category == 'health' %}
+                            💪 Здоровье
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-4 fw-bold">Добавлено:</div>
+                    <div class="col-md-8">{{ sub.created_at }}</div>
+                </div>
+                
+                <div class="alert alert-info mt-3">
+                    <i class="fas fa-calculator"></i> 
+                    <strong>Расчёт:</strong> 
+                    {% set monthly_cost = sub.cost if sub.periodicity == 'monthly' else (sub.cost/12 if sub.periodicity == 'yearly' else sub.cost*4.33) %}
+                    В месяц вы тратите ≈ {{ "%.2f"|format(monthly_cost) }} {{ sub.currency }}
+                </div>
+                
+                <div class="text-center mt-4">
+                    <a href="{{ url_for('edit', id=sub.id) }}" class="btn btn-warning">
+                        <i class="fas fa-edit"></i> Редактировать
+                    </a>
+                    <a href="{{ url_for('delete', id=sub.id) }}" class="btn btn-danger" onclick="return confirm('Удалить подписку?')">
+                        <i class="fas fa-trash"></i> Удалить
+                    </a>
+                    <a href="{{ url_for('index') }}" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Назад
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

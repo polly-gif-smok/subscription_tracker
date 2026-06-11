@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Добавить подписку{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white">
+                <h3 class="mb-0"><i class="fas fa-plus-circle"></i> Новая подписка</h3>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('add') }}">
+                    {{ form.hidden_tag() }}
+                    
+                    <div class="mb-3">
+                        {{ form.name.label(class="form-label") }}
+                        {{ form.name(class="form-control" + (" is-invalid" if form.name.errors else ""), placeholder="например: Netflix, Spotify, Фитнес") }}
+                        {% for error in form.name.errors %}
+                            <div class="invalid-feedback">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            {{ form.cost.label(class="form-label") }}
+                            {{ form.cost(class="form-control" + (" is-invalid" if form.cost.errors else ""), placeholder="99.99") }}
+                            {% for error in form.cost.errors %}
+                                <div class="invalid-feedback">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+                        <div class="col-md-6">
+                            {{ form.currency.label(class="form-label") }}
+                            {{ form.currency(class="form-select") }}
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            {{ form.billing_date.label(class="form-label") }}
+                            {{ form.billing_date(class="form-control" + (" is-invalid" if form.billing_date.errors else ""), placeholder="1-31") }}
+                            {% for error in form.billing_date.errors %}
+                                <div class="invalid-feedback">{{ error }}</div>
+                            {% endfor %}
+                            <small class="text-muted">Число месяца, когда списываются деньги</small>
+                        </div>
+                        <div class="col-md-6">
+                            {{ form.periodicity.label(class="form-label") }}
+                            {{ form.periodicity(class="form-select") }}
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form.category.label(class="form-label") }}
+                        {{ form.category(class="form-select") }}
+                    </div>
+
+                    <div class="text-center">
+                        {{ form.submit(class="btn btn-success btn-lg px-5") }}
+                        <a href="{{ url_for('index') }}" class="btn btn-secondary btn-lg">Отмена</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
